@@ -2,8 +2,10 @@
 /**
 * MusicFree 社区插件测试器（全量）。
 *
-* 做法：拉 9 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份），
-* 再加 1 个不在清单里的聚合插件，去重后逐个测——
+* 做法：拉 13 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份、
+* hhym MyGo 58 站、gwjwin、juejijianghuaa、kalisgp 聚合），
+* 再加 49 个不在清单里的单个插件（xiajiajun516 聚合、粽子聚合、cnctem 8 个、
+* LmLanmei64 39 个），去重后逐个测——
 * 下载.js 文件，用 Node vm 沙箱加载（不执行宿主任何敏感代码），
 * 调 search 搜 3 首固定测试歌，调 getMediaSource 拿播放链接，
 * 再对播放链接做 HEAD/Range 请求验证能打开、记延迟。
@@ -52,6 +54,10 @@ hebijunge_music: "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/
 martin_z: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/manifest.json",
 martin_yuanli: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/yuanli/manifest.json",
 martin_xiaochen: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/xiaochen/manifest.json",
+hhym_mygo: "https://raw.githubusercontent.com/hhym/musicfree-mygo-plugins/main/plugins.json",
+gwjwin: "https://raw.githubusercontent.com/gwjwin/MusicFreePlugins/main/plugins.json",
+juejijianghuaa: "https://raw.githubusercontent.com/juejijianghuaa/MusicFreePlugins/master/plugins.json",
+kalisgp_hub: "https://raw.githubusercontent.com/kalisgp-cmyk/MusicFreePluginsHub/main/dist/plugins.json",
 };
 
 // 不在任何订阅清单里的单个插件。
@@ -60,6 +66,246 @@ const DIRECT = [
 name: "聚合插件（xiajiajun516）",
 source: "direct",
 url: "https://raw.githubusercontent.com/xiajiajun516/MusicFreePlugins/master/musicfree-aggregate-plugin.js",
+},
+{
+name: "粽子音源",
+source: "direct",
+url: "https://raw.githubusercontent.com/ZONGZI-000/zongzi-musicfree-plugin/master/zongzimusic.js",
+},
+{
+name: "cnctem-QQ音乐",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/QQ%E9%9F%B3%E4%B9%90.js",
+},
+{
+name: "cnctem-bili",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/bili.js",
+},
+{
+name: "cnctem-五音",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E4%BA%94%E9%9F%B3.js",
+},
+{
+name: "cnctem-咪咕",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E5%92%AA%E5%92%95.js",
+},
+{
+name: "cnctem-喜马拉雅",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.js",
+},
+{
+name: "cnctem-网易云",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E7%BD%91%E6%98%93%E4%BA%91.js",
+},
+{
+name: "cnctem-酷我",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E9%85%B7%E6%88%91.js",
+},
+{
+name: "cnctem-酷狗",
+source: "direct",
+url: "https://raw.githubusercontent.com/cnctem/MusicFreePlugins/main/%E9%85%B7%E7%8B%97.js",
+},
+{
+name: "LmLanmei64-0yvPlbubg5VhVTtwPQXmd",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/0yvPlbubg5VhVTtwPQXmd.js",
+},
+{
+name: "LmLanmei64-5CVQwD5ZuIKm6ysdwWvgu",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/5CVQwD5ZuIKm6ysdwWvgu.js",
+},
+{
+name: "LmLanmei64-Ciallo(仅网易)",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/Ciallo%28%E4%BB%85%E7%BD%91%E6%98%93%29.js",
+},
+{
+name: "LmLanmei64-Ew98FtF5cVq1czILeIiAw",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/Ew98FtF5cVq1czILeIiAw.js",
+},
+{
+name: "LmLanmei64-GD音乐台",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/GD%E9%9F%B3%E4%B9%90%E5%8F%B0.js",
+},
+{
+name: "LmLanmei64-GitCode",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/GitCode.js",
+},
+{
+name: "LmLanmei64-QQ(迟言接口)",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/QQ%28%E8%BF%9F%E8%A8%80%E6%8E%A5%E5%8F%A3%29.js",
+},
+{
+name: "LmLanmei64-QQ音乐",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/QQ%E9%9F%B3%E4%B9%90.js",
+},
+{
+name: "LmLanmei64-WebDav v0.1.2",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/WebDav%20v0.1.2.js",
+},
+{
+name: "LmLanmei64-WebDav_lrc",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/WebDav_lrc.js",
+},
+{
+name: "LmLanmei64-Youtube",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/Youtube.js",
+},
+{
+name: "LmLanmei64-bilibili",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/bilibili.js",
+},
+{
+name: "LmLanmei64-soundcloak",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/soundcloak/plugin.js",
+},
+{
+name: "LmLanmei64-wy",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/wy.js",
+},
+{
+name: "LmLanmei64-wyradio_helper",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/wyradio_helper/plugin.js",
+},
+{
+name: "LmLanmei64-元力QQ",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%85%83%E5%8A%9BQQ.js",
+},
+{
+name: "LmLanmei64-元力咪咕",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%85%83%E5%8A%9B%E5%92%AA%E5%92%95.js",
+},
+{
+name: "LmLanmei64-元力网易",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%85%83%E5%8A%9B%E7%BD%91%E6%98%93.js",
+},
+{
+name: "LmLanmei64-元力酷我",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%85%83%E5%8A%9B%E9%85%B7%E6%88%91.js",
+},
+{
+name: "LmLanmei64-元力酷狗",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%85%83%E5%8A%9B%E9%85%B7%E7%8B%97.js",
+},
+{
+name: "LmLanmei64-咪咕Domdkw",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%92%AA%E5%92%95Domdkw.js",
+},
+{
+name: "LmLanmei64-哔哩哔哩_Cookie v0.7.3",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9_Cookie%20v0.7.3.js",
+},
+{
+name: "LmLanmei64-小秋音乐（歌词）",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E5%B0%8F%E7%A7%8B%E9%9F%B3%E4%B9%90%EF%BC%88%E6%AD%8C%E8%AF%8D%EF%BC%89.js",
+},
+{
+name: "LmLanmei64-歌曲宝",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E6%AD%8C%E6%9B%B2%E5%AE%9D.js",
+},
+{
+name: "LmLanmei64-歌词宝",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E6%AD%8C%E8%AF%8D%E5%AE%9D.js",
+},
+{
+name: "LmLanmei64-歌词网",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E6%AD%8C%E8%AF%8D%E7%BD%91.js",
+},
+{
+name: "LmLanmei64-溯音网易",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E6%BA%AF%E9%9F%B3%E7%BD%91%E6%98%93.js",
+},
+{
+name: "LmLanmei64-爱听",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%88%B1%E5%90%AC.js",
+},
+{
+name: "LmLanmei64-碳酸歌词",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%A2%B3%E9%85%B8%E6%AD%8C%E8%AF%8D.js",
+},
+{
+name: "LmLanmei64-碳酸氢钠",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%A2%B3%E9%85%B8%E6%B0%A2%E9%92%A0.js",
+},
+{
+name: "LmLanmei64-网易(bimiao音源)",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%BD%91%E6%98%93%28bimiao%E9%9F%B3%E6%BA%90%29.js",
+},
+{
+name: "LmLanmei64-网易(念心音源)",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%BD%91%E6%98%93%28%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90%29.js",
+},
+{
+name: "LmLanmei64-网易云电台",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E7%BD%91%E6%98%93%E4%BA%91%E7%94%B5%E5%8F%B0.js",
+},
+{
+name: "LmLanmei64-酷我",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%85%B7%E6%88%91.js",
+},
+{
+name: "LmLanmei64-酷我Q",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%85%B7%E6%88%91Q.js",
+},
+{
+name: "LmLanmei64-酷我_猫",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%85%B7%E6%88%91_%E7%8C%AB.js",
+},
+{
+name: "LmLanmei64-酷狗(念心音源)",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%85%B7%E7%8B%97%28%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90%29.js",
+},
+{
+name: "LmLanmei64-酷狗Q",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%85%B7%E7%8B%97Q.js",
+},
+{
+name: "LmLanmei64-闻音酷我",
+source: "direct",
+url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%97%BB%E9%9F%B3%E9%85%B7%E6%88%91.js",
 },
 ];
 
