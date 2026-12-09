@@ -29,6 +29,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add results.json plugins.json
+          git add results.json results-all.json plugins.json
           git diff --cached --quiet || git commit -m "chore: update test results [skip ci]"
           git push
