@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "axios": "^1.7.0",
+    "big-integer": "^1.6.0",
+    "cheerio": "^1.0.0",
+    "crypto-js": "^4.2.0",
+    "dayjs": "^1.11.0",
+    "he": "^1.2.0",
+    "qs": "^6.13.0"
+  },
+  "description": "自动测试 MusicFree 社区插件，挑出能搜、能播、够快的，生成订阅文件 plugins.json",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "musicfree-tested-plugins",
+  "scripts": {
+    "test": "node test-plugins.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
