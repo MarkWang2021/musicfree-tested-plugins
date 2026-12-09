@@ -36,7 +36,7 @@ const UA = "musicfree-tested-plugins/0.1.0 (test harness; +https://github.com/Ma
 // ---------------------------------------------------------------------------
 
 const SUBSCRIPTIONS = {
-official: "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json",
+official: "https://raw.githubusercontent.com/maotoumao/MusicFreePlugins/master/plugins.json",
 qwerwhr: "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/plugins.json",
 hebijunge:
 "https://cdn.akaere.online/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/main.json",
@@ -319,6 +319,7 @@ break;
 attempts.push({ quality: q, ok: false, error: "返回空" });
 } catch (err) {
 attempts.push({ quality: q, ok: false, error: String(err?.message ?? err) });
+if (String(err?.message ?? err).includes("超时")) { attempts.push({ quality: q, note: "超时后停止试其余音质" }); break; }
 }
 }
 if (!mediaRes?.url) {
