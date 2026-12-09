@@ -1,0 +1,493 @@
+{
+  "generatedAt": "2026-12-09T03:08:41.140Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "testSongs": [
+    {
+      "artist": "邓丽君",
+      "title": "月亮代表我的心"
+    },
+    {
+      "artist": "罗大佑",
+      "title": "童年"
+    },
+    {
+      "artist": "田馥甄",
+      "title": "小幸运"
+    }
+  ],
+  "subscriptions": {
+    "official": {
+      "url": "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 418 "
+    },
+    "qwerwhr": {
+      "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/plugins.json",
+      "ok": true,
+      "count": 76,
+      "error": null
+    },
+    "hebijunge": {
+      "url": "https://cdn.akaere.online/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/main.json",
+      "ok": true,
+      "count": 7,
+      "error": null
+    }
+  },
+  "plugins": [
+    {
+      "name": "bilibili（官方）",
+      "source": "official",
+      "url": null,
+      "version": null,
+      "downloadMs": null,
+      "downloadBytes": null,
+      "loadOk": false,
+      "loadError": null,
+      "search": [],
+      "media": [],
+      "trialSuspect": false,
+      "passed": false,
+      "failReason": "订阅清单 official 拉取失败：HTTP 418 ",
+      "testedAt": "2026-12-09T03:02:05.649Z"
+    },
+    {
+      "name": "Youtube（官方）",
+      "source": "official",
+      "url": null,
+      "version": null,
+      "downloadMs": null,
+      "downloadBytes": null,
+      "loadOk": false,
+      "loadError": null,
+      "search": [],
+      "media": [],
+      "trialSuspect": false,
+      "passed": false,
+      "failReason": "订阅清单 official 拉取失败：HTTP 418 ",
+      "testedAt": "2026-12-09T03:02:05.649Z"
+    },
+    {
+      "name": "网易云",
+      "source": "qwerwhr",
+      "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/网易云.js",
+      "version": "0.1.0",
+      "downloadMs": 70,
+      "downloadBytes": 18841,
+      "loadOk": true,
+      "loadError": null,
+      "search": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "matched": true,
+          "searchMs": 1665,
+          "error": null,
+          "matchedTitle": "月亮代表我的心",
+          "matchedArtist": "邓丽君",
+          "duration": null
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "matched": true,
+          "searchMs": 381,
+          "error": null,
+          "matchedTitle": "童年",
+          "matchedArtist": "罗大佑",
+          "duration": null
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "matched": true,
+          "searchMs": 379,
+          "error": null,
+          "matchedTitle": "小幸运",
+          "matchedArtist": "田馥甄的小迷妹",
+          "duration": null
+        }
+      ],
+      "media": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 返回空 | low: 返回空 | high: 返回空 | super: 返回空",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "返回空"
+            }
+          ]
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 返回空 | low: 返回空 | high: 返回空 | super: 返回空",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "返回空"
+            }
+          ]
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 返回空 | low: 返回空 | high: 返回空 | super: 返回空",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "返回空"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "返回空"
+            }
+          ]
+        }
+      ],
+      "trialSuspect": false,
+      "passed": false,
+      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
+      "testedAt": "2026-12-09T03:02:05.649Z",
+      "summary": {
+        "matchedCount": 3,
+        "mediaOkCount": 0,
+        "songs": 3
+      }
+    },
+    {
+      "name": "QQ音乐（非VIP）",
+      "source": "qwerwhr",
+      "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/QQ音乐 （非VIP）.js",
+      "version": "0.2.5",
+      "downloadMs": 48,
+      "downloadBytes": 52223,
+      "loadOk": true,
+      "loadError": null,
+      "search": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "matched": true,
+          "searchMs": 1705,
+          "error": null,
+          "matchedTitle": "月亮代表我的心",
+          "matchedArtist": "邓丽君",
+          "duration": null
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "matched": true,
+          "searchMs": 1044,
+          "error": null,
+          "matchedTitle": "童年",
+          "matchedArtist": "罗大佑",
+          "duration": null
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "matched": true,
+          "searchMs": 1364,
+          "error": null,
+          "matchedTitle": "小幸运",
+          "matchedArtist": "田馥甄",
+          "duration": null
+        }
+      ],
+      "media": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 取链《月亮代表我的心》(standard) 超时 30000ms | low: 取链《月亮代表我的心》(low) 超时 30000ms | high: 取链《月亮代表我的心》(high) 超时 30000ms | super: 取链《月亮代表我的心》(super) 超时 30000ms",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "取链《月亮代表我的心》(standard) 超时 30000ms"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "取链《月亮代表我的心》(low) 超时 30000ms"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "取链《月亮代表我的心》(high) 超时 30000ms"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "取链《月亮代表我的心》(super) 超时 30000ms"
+            }
+          ]
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 取链《童年》(standard) 超时 30000ms | low: 取链《童年》(low) 超时 30000ms | high: 取链《童年》(high) 超时 30000ms | super: 取链《童年》(super) 超时 30000ms",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "取链《童年》(standard) 超时 30000ms"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "取链《童年》(low) 超时 30000ms"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "取链《童年》(high) 超时 30000ms"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "取链《童年》(super) 超时 30000ms"
+            }
+          ]
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 取链《小幸运》(standard) 超时 30000ms | low: 取链《小幸运》(low) 超时 30000ms | high: 取链《小幸运》(high) 超时 30000ms | super: 取链《小幸运》(super) 超时 30000ms",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "取链《小幸运》(standard) 超时 30000ms"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "取链《小幸运》(low) 超时 30000ms"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "取链《小幸运》(high) 超时 30000ms"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "取链《小幸运》(super) 超时 30000ms"
+            }
+          ]
+        }
+      ],
+      "trialSuspect": false,
+      "passed": false,
+      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
+      "testedAt": "2026-12-09T03:02:08.964Z",
+      "summary": {
+        "matchedCount": 3,
+        "mediaOkCount": 0,
+        "songs": 3
+      }
+    },
+    {
+      "name": "聚合插件（xiajiajun516）",
+      "source": "direct",
+      "url": "https://raw.githubusercontent.com/xiajiajun516/MusicFreePlugins/master/musicfree-aggregate-plugin.js",
+      "version": "4.1.4",
+      "downloadMs": 144,
+      "downloadBytes": 78373,
+      "loadOk": true,
+      "loadError": null,
+      "search": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "matched": true,
+          "searchMs": 1318,
+          "error": null,
+          "matchedTitle": "月亮代表我的心",
+          "matchedArtist": "邓丽君",
+          "duration": 209
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "matched": true,
+          "searchMs": 1107,
+          "error": null,
+          "matchedTitle": "童年",
+          "matchedArtist": "罗大佑",
+          "duration": 235
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "matched": true,
+          "searchMs": 1197,
+          "error": null,
+          "matchedTitle": "小幸运",
+          "matchedArtist": "田馥甄的小迷妹",
+          "duration": 264
+        }
+      ],
+      "media": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链 | low: 所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链 | high: 所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链 | super: 所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [月亮代表我的心 - 邓丽君] 的音频直链"
+            }
+          ]
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链 | low: 所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链 | high: 所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链 | super: 所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [童年 - 罗大佑] 的音频直链"
+            }
+          ]
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: 所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链 | low: 所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链 | high: 所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链 | super: 所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "所有解析引擎均未能获取 [小幸运 - 田馥甄的小迷妹] 的音频直链"
+            }
+          ]
+        }
+      ],
+      "trialSuspect": false,
+      "passed": false,
+      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
+      "testedAt": "2026-12-09T03:08:13.293Z",
+      "summary": {
+        "matchedCount": 3,
+        "mediaOkCount": 0,
+        "songs": 3
+      }
+    }
+  ]
+}
