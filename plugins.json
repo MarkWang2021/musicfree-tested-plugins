@@ -1,11 +1,91 @@
 {
   "desc": "MusicFree 订阅：经自动测试挑出的插件（能搜、能播）。只收社区公开插件，不提供插件、不托管音频；插件随时可能失效，以仓库里最新的 results.json 为准。",
-  "generatedAt": "2026-12-09T03:30:15.605Z",
+  "generatedAt": "2026-12-09T03:52:34.840Z",
   "plugins": [
     {
-      "name": "bilibili（官方）",
+      "name": "波比DJ",
+      "url": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/bobidj-source.plugin.js",
+      "version": "1.1.1"
+    },
+    {
+      "name": "5sing",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/5sing.js",
+      "version": "0.0.3"
+    },
+    {
+      "name": "哔哩哔哩",
+      "url": "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/plugins/bl.js",
+      "version": "0.1.0"
+    },
+    {
+      "name": "bilibili",
       "url": "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/v0.1/dist/bilibili/index.js",
       "version": "0.2.3"
+    },
+    {
+      "name": "QQ_猫",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/QQ_猫.js",
+      "version": "0.2.2"
+    },
+    {
+      "name": "迟言QQ",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/迟言QQ.js",
+      "version": "1"
+    },
+    {
+      "name": "网易云音乐 （非VIP）",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/网易云音乐 （非VIP）.js",
+      "version": "0.2.3"
+    },
+    {
+      "name": "网易_猫",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/网易_猫.js",
+      "version": "0.2.2"
+    },
+    {
+      "name": "酷我_猫",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/酷我_猫.js",
+      "version": "0.1.7"
+    },
+    {
+      "name": "元力KW",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/元力KW.js",
+      "version": "1.1.0"
+    },
+    {
+      "name": "酷狗音乐",
+      "url": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/kugou-source.plugin.js",
+      "version": "1.9.54"
+    },
+    {
+      "name": "酷狗概念版",
+      "url": "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/plugins/kg.js",
+      "version": "0.3.1"
+    },
+    {
+      "name": "咪咕音乐",
+      "url": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/migu-source.plugin.js",
+      "version": "1.9.37"
+    },
+    {
+      "name": "喜马拉雅",
+      "url": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/ximalaya-source.plugin.js",
+      "version": "1.2.3"
+    },
+    {
+      "name": "喜马拉雅_竹侣",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/喜马拉雅_竹侣.js",
+      "version": "0.6.2"
+    },
+    {
+      "name": "开心汽水",
+      "url": "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/开心汽水.js",
+      "version": "0.1.5"
+    },
+    {
+      "name": "汽水音乐",
+      "url": "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/qishui-source.plugin.js",
+      "version": "1.9.51"
     }
   ]
 }
