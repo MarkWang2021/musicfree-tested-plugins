@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:08:41.140Z",
+  "generatedAt": "2026-12-09T03:14:09.498Z",
   "environment": "github-actions",
   "node": "v22.23.5",
   "testSongs": [
@@ -18,10 +18,10 @@
   ],
   "subscriptions": {
     "official": {
-      "url": "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 418 "
+      "url": "https://raw.githubusercontent.com/maotoumao/MusicFreePlugins/master/plugins.json",
+      "ok": true,
+      "count": 12,
+      "error": null
     },
     "qwerwhr": {
       "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/plugins.json",
@@ -40,41 +40,289 @@
     {
       "name": "bilibili（官方）",
       "source": "official",
-      "url": null,
-      "version": null,
-      "downloadMs": null,
-      "downloadBytes": null,
-      "loadOk": false,
+      "url": "https://gitee.com/maotoumao/MusicFreePlugins/raw/v0.1/dist/bilibili/index.js",
+      "version": "0.3.0",
+      "downloadMs": 4430,
+      "downloadBytes": 20466,
+      "loadOk": true,
       "loadError": null,
-      "search": [],
-      "media": [],
+      "search": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "matched": true,
+          "searchMs": 982,
+          "error": null,
+          "matchedTitle": "邓丽君《月亮代表我的心》怀旧金曲",
+          "matchedArtist": "白衣青矜",
+          "duration": 216
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "matched": true,
+          "searchMs": 545,
+          "error": null,
+          "matchedTitle": "罗大佑经典歌曲《童年》，音乐一响起，唤回了多少人的年少记忆！",
+          "matchedArtist": "酷尚音乐",
+          "duration": 230
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "matched": true,
+          "searchMs": 537,
+          "error": null,
+          "matchedTitle": "在百万录音棚听 田馥甄《小幸运》【与你相遇好幸运 可我已失去为你泪流满面的权利】",
+          "matchedArtist": "Rhea_music",
+          "duration": 263
+        }
+      ],
+      "media": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Request failed with status code 412 | low: Request failed with status code 412 | high: Request failed with status code 412 | super: Request failed with status code 412",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            }
+          ]
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Request failed with status code 412 | low: Request failed with status code 412 | high: Request failed with status code 412 | super: Request failed with status code 412",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            }
+          ]
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Request failed with status code 412 | low: Request failed with status code 412 | high: Request failed with status code 412 | super: Request failed with status code 412",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Request failed with status code 412"
+            }
+          ]
+        }
+      ],
       "trialSuspect": false,
       "passed": false,
-      "failReason": "订阅清单 official 拉取失败：HTTP 418 ",
-      "testedAt": "2026-12-09T03:02:05.649Z"
+      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
+      "testedAt": "2026-12-09T03:13:06.332Z",
+      "summary": {
+        "matchedCount": 3,
+        "mediaOkCount": 0,
+        "songs": 3
+      }
     },
     {
       "name": "Youtube（官方）",
       "source": "official",
-      "url": null,
-      "version": null,
-      "downloadMs": null,
-      "downloadBytes": null,
-      "loadOk": false,
+      "url": "https://gitee.com/maotoumao/MusicFreePlugins/raw/v0.1/dist/youtube/index.js",
+      "version": "0.0.1",
+      "downloadMs": 7640,
+      "downloadBytes": 7214,
+      "loadOk": true,
       "loadError": null,
-      "search": [],
-      "media": [],
+      "search": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "matched": true,
+          "searchMs": 655,
+          "error": null,
+          "matchedTitle": "鄧麗君 -月亮代表我的心 Teresa Teng (HD) (with lyrics sing along and English subtitle)",
+          "matchedArtist": "lifeisgood181",
+          "duration": null
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "matched": true,
+          "searchMs": 549,
+          "error": null,
+          "matchedTitle": "【无广告】童年 #罗大佑",
+          "matchedArtist": "violette 123",
+          "duration": null
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "matched": true,
+          "searchMs": 542,
+          "error": null,
+          "matchedTitle": "Our Times《我的少女时代》电影主題曲 -《小幸运》MV by 田馥甄",
+          "matchedArtist": "20th Century Studios Singapore",
+          "duration": null
+        }
+      ],
+      "media": [
+        {
+          "song": "月亮代表我的心 - 邓丽君",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Cannot read properties of undefined (reading 'formats') | low: Cannot read properties of undefined (reading 'formats') | high: Cannot read properties of undefined (reading 'formats') | super: Cannot read properties of undefined (reading 'formats')",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            }
+          ]
+        },
+        {
+          "song": "童年 - 罗大佑",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Cannot read properties of undefined (reading 'formats') | low: Cannot read properties of undefined (reading 'formats') | high: Cannot read properties of undefined (reading 'formats') | super: Cannot read properties of undefined (reading 'formats')",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            }
+          ]
+        },
+        {
+          "song": "小幸运 - 田馥甄",
+          "quality": null,
+          "urlHost": null,
+          "ok": false,
+          "ms": null,
+          "error": "standard: Cannot read properties of undefined (reading 'formats') | low: Cannot read properties of undefined (reading 'formats') | high: Cannot read properties of undefined (reading 'formats') | super: Cannot read properties of undefined (reading 'formats')",
+          "attempts": [
+            {
+              "quality": "standard",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "low",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "high",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            },
+            {
+              "quality": "super",
+              "ok": false,
+              "error": "Cannot read properties of undefined (reading 'formats')"
+            }
+          ]
+        }
+      ],
       "trialSuspect": false,
       "passed": false,
-      "failReason": "订阅清单 official 拉取失败：HTTP 418 ",
-      "testedAt": "2026-12-09T03:02:05.649Z"
+      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
+      "testedAt": "2026-12-09T03:13:17.288Z",
+      "summary": {
+        "matchedCount": 3,
+        "mediaOkCount": 0,
+        "songs": 3
+      }
     },
     {
       "name": "网易云",
       "source": "qwerwhr",
       "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/网易云.js",
       "version": "0.1.0",
-      "downloadMs": 70,
+      "downloadMs": 30,
       "downloadBytes": 18841,
       "loadOk": true,
       "loadError": null,
@@ -82,7 +330,7 @@
         {
           "song": "月亮代表我的心 - 邓丽君",
           "matched": true,
-          "searchMs": 1665,
+          "searchMs": 1539,
           "error": null,
           "matchedTitle": "月亮代表我的心",
           "matchedArtist": "邓丽君",
@@ -100,7 +348,7 @@
         {
           "song": "小幸运 - 田馥甄",
           "matched": true,
-          "searchMs": 379,
+          "searchMs": 389,
           "error": null,
           "matchedTitle": "小幸运",
           "matchedArtist": "田馥甄的小迷妹",
@@ -202,7 +450,7 @@
       "trialSuspect": false,
       "passed": false,
       "failReason": "搜到了歌，但没有一条播放链接能打开验证",
-      "testedAt": "2026-12-09T03:02:05.649Z",
+      "testedAt": "2026-12-09T03:13:27.941Z",
       "summary": {
         "matchedCount": 3,
         "mediaOkCount": 0,
@@ -214,137 +462,37 @@
       "source": "qwerwhr",
       "url": "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/QQ音乐 （非VIP）.js",
       "version": "0.2.5",
-      "downloadMs": 48,
+      "downloadMs": 44,
       "downloadBytes": 52223,
       "loadOk": true,
       "loadError": null,
       "search": [
         {
           "song": "月亮代表我的心 - 邓丽君",
-          "matched": true,
-          "searchMs": 1705,
-          "error": null,
-          "matchedTitle": "月亮代表我的心",
-          "matchedArtist": "邓丽君",
-          "duration": null
+          "matched": false,
+          "searchMs": 1171,
+          "error": "返回 0 条，无歌名+歌手匹配项"
         },
         {
           "song": "童年 - 罗大佑",
-          "matched": true,
-          "searchMs": 1044,
-          "error": null,
-          "matchedTitle": "童年",
-          "matchedArtist": "罗大佑",
-          "duration": null
+          "matched": false,
+          "searchMs": 232,
+          "error": "返回 0 条，无歌名+歌手匹配项"
         },
         {
           "song": "小幸运 - 田馥甄",
-          "matched": true,
-          "searchMs": 1364,
-          "error": null,
-          "matchedTitle": "小幸运",
-          "matchedArtist": "田馥甄",
-          "duration": null
+          "matched": false,
+          "searchMs": 234,
+          "error": "返回 0 条，无歌名+歌手匹配项"
         }
       ],
-      "media": [
-        {
-          "song": "月亮代表我的心 - 邓丽君",
-          "quality": null,
-          "urlHost": null,
-          "ok": false,
-          "ms": null,
-          "error": "standard: 取链《月亮代表我的心》(standard) 超时 30000ms | low: 取链《月亮代表我的心》(low) 超时 30000ms | high: 取链《月亮代表我的心》(high) 超时 30000ms | super: 取链《月亮代表我的心》(super) 超时 30000ms",
-          "attempts": [
-            {
-              "quality": "standard",
-              "ok": false,
-              "error": "取链《月亮代表我的心》(standard) 超时 30000ms"
-            },
-            {
-              "quality": "low",
-              "ok": false,
-              "error": "取链《月亮代表我的心》(low) 超时 30000ms"
-            },
-            {
-              "quality": "high",
-              "ok": false,
-              "error": "取链《月亮代表我的心》(high) 超时 30000ms"
-            },
-            {
-              "quality": "super",
-              "ok": false,
-              "error": "取链《月亮代表我的心》(super) 超时 30000ms"
-            }
-          ]
-        },
-        {
-          "song": "童年 - 罗大佑",
-          "quality": null,
-          "urlHost": null,
-          "ok": false,
-          "ms": null,
-          "error": "standard: 取链《童年》(standard) 超时 30000ms | low: 取链《童年》(low) 超时 30000ms | high: 取链《童年》(high) 超时 30000ms | super: 取链《童年》(super) 超时 30000ms",
-          "attempts": [
-            {
-              "quality": "standard",
-              "ok": false,
-              "error": "取链《童年》(standard) 超时 30000ms"
-            },
-            {
-              "quality": "low",
-              "ok": false,
-              "error": "取链《童年》(low) 超时 30000ms"
-            },
-            {
-              "quality": "high",
-              "ok": false,
-              "error": "取链《童年》(high) 超时 30000ms"
-            },
-            {
-              "quality": "super",
-              "ok": false,
-              "error": "取链《童年》(super) 超时 30000ms"
-            }
-          ]
-        },
-        {
-          "song": "小幸运 - 田馥甄",
-          "quality": null,
-          "urlHost": null,
-          "ok": false,
-          "ms": null,
-          "error": "standard: 取链《小幸运》(standard) 超时 30000ms | low: 取链《小幸运》(low) 超时 30000ms | high: 取链《小幸运》(high) 超时 30000ms | super: 取链《小幸运》(super) 超时 30000ms",
-          "attempts": [
-            {
-              "quality": "standard",
-              "ok": false,
-              "error": "取链《小幸运》(standard) 超时 30000ms"
-            },
-            {
-              "quality": "low",
-              "ok": false,
-              "error": "取链《小幸运》(low) 超时 30000ms"
-            },
-            {
-              "quality": "high",
-              "ok": false,
-              "error": "取链《小幸运》(high) 超时 30000ms"
-            },
-            {
-              "quality": "super",
-              "ok": false,
-              "error": "取链《小幸运》(super) 超时 30000ms"
-            }
-          ]
-        }
-      ],
+      "media": [],
       "trialSuspect": false,
       "passed": false,
-      "failReason": "搜到了歌，但没有一条播放链接能打开验证",
-      "testedAt": "2026-12-09T03:02:08.964Z",
+      "failReason": "3 首测试歌一首都没搜到匹配项",
+      "testedAt": "2026-12-09T03:13:31.414Z",
       "summary": {
-        "matchedCount": 3,
+        "matchedCount": 0,
         "mediaOkCount": 0,
         "songs": 3
       }
@@ -354,7 +502,7 @@
       "source": "direct",
       "url": "https://raw.githubusercontent.com/xiajiajun516/MusicFreePlugins/master/musicfree-aggregate-plugin.js",
       "version": "4.1.4",
-      "downloadMs": 144,
+      "downloadMs": 62,
       "downloadBytes": 78373,
       "loadOk": true,
       "loadError": null,
@@ -362,7 +510,7 @@
         {
           "song": "月亮代表我的心 - 邓丽君",
           "matched": true,
-          "searchMs": 1318,
+          "searchMs": 2355,
           "error": null,
           "matchedTitle": "月亮代表我的心",
           "matchedArtist": "邓丽君",
@@ -371,7 +519,7 @@
         {
           "song": "童年 - 罗大佑",
           "matched": true,
-          "searchMs": 1107,
+          "searchMs": 970,
           "error": null,
           "matchedTitle": "童年",
           "matchedArtist": "罗大佑",
@@ -380,7 +528,7 @@
         {
           "song": "小幸运 - 田馥甄",
           "matched": true,
-          "searchMs": 1197,
+          "searchMs": 1175,
           "error": null,
           "matchedTitle": "小幸运",
           "matchedArtist": "田馥甄的小迷妹",
@@ -482,7 +630,7 @@
       "trialSuspect": false,
       "passed": false,
       "failReason": "搜到了歌，但没有一条播放链接能打开验证",
-      "testedAt": "2026-12-09T03:08:13.293Z",
+      "testedAt": "2026-12-09T03:13:33.097Z",
       "summary": {
         "matchedCount": 3,
         "mediaOkCount": 0,
