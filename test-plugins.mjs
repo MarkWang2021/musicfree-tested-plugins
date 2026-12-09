@@ -12,8 +12,10 @@
 * 按厂商分组，每厂商只留搜索最快的 1-2 个优胜者，写入 plugins.json。
 *
 * 清单与插件地址以原始公开地址为准；MF_ENV=officeshare 时，
-* 拉取与下载改走国内出口可达的镜像（gitcode、GitHub Pages、akaere、gh-proxy），
-* 但写入 plugins.json 的仍是原始地址。
+* 拉取与下载改走国内出口可达的镜像（gitcode、GitHub Pages、akaere、gh-proxy）。
+* results.json 里记的仍是原始地址；只有 plugins.json 的发布地址例外：
+* GitHub raw 地址统一走 gh.linkseek.net.cn 前缀（国内出口实测最稳），
+* 非 GitHub 源不动。
 *
 * 只测社区里公开的插件，不提供插件、不托管音频。
 * 判定不放宽：失败就是失败，原因原样记进 results-all.json / results.json。
@@ -337,6 +339,34 @@ if (c === QWERWHR_LIST) return "https://qwerwhr.github.io/musicfree-plugins/plug
 if (c.startsWith("https://raw.githubusercontent.com/hebijunge/")) return "https://cdn.akaere.online/" + c;
 if (c.startsWith("https://raw.githubusercontent.com/") || c.startsWith("https://cdn.jsdelivr.net/")) return "https://gh-proxy.com/" + c;
 return c;
+}
+
+// 发布用：plugins.json 里的插件地址统一走 gh.linkseek.net.cn 代理。
+// officeshare 国内出口实测：ghproxy.net 3 次全是 HTTP 502，直连
+// raw.githubusercontent.com 3 次全不通，gh.linkseek.net.cn 3 次全 200。
+// 只处理 GitHub raw 地址：直连的加上前缀；已带其他代理前缀的
+//（ghproxy.net、gh-proxy.com、akaere、mirror.ghproxy.com、linkseek 等）
+// 先剥掉前缀、还原出原始 raw 地址，再统一加 linkseek 前缀。
+// 非 GitHub 源（jsDelivr、gitee、第三方解析服务器等）不动。
+// 只改 plugins.json 的发布地址；去重、排名、results.json 里的原始地址都不变。
+const PUBLISH_PROXY = "https://gh.linkseek.net.cn/";
+const PROXY_PREFIXES = [
+"https://gh-proxy.com/",
+"https://gh-proxy.net/",
+"https://ghproxy.net/",
+"https://cdn.akaere.online/",
+"https://mirror.ghproxy.com/",
+"https://gh.linkseek.net.cn/",
+];
+function publishUrl(u) {
+let s = String(u ?? "").trim();
+for (let i = 0; i < 3; i++) {
+const p = PROXY_PREFIXES.find((x) => s.startsWith(x));
+if (!p) break;
+s = s.slice(p.length);
+}
+if (s.startsWith("https://raw.githubusercontent.com/")) return PUBLISH_PROXY + s;
+return u;
 }
 
 function median(arr) {
@@ -789,7 +819,7 @@ winners,
 const pluginsJson = {
 desc: "MusicFree 订阅：经自动测试挑出的插件（能搜、能播）。只收社区公开插件，不提供插件、不托管音频；插件随时可能失效，以仓库里最新的 results.json 为准。",
 generatedAt: nowIso(),
-plugins: winners.map((w) => ({ name: w.name, url: w.url, version: w.version })),
+plugins: winners.map((w) => ({ name: w.name, url: publishUrl(w.url), version: w.version })),
 };
 fs.writeFileSync("results-all.json", JSON.stringify(resultsJson, null, 2) + "\n", "utf8");
 fs.writeFileSync("results.json", JSON.stringify(resultsJson, null, 2) + "\n", "utf8");
