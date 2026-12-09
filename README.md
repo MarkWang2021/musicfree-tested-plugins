@@ -13,7 +13,7 @@
 
 `test-plugins.mjs` 每天 03:00（北京时间）在 officeshare 上自动跑一次：
 
-1. 拉 9 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份），再加 1 个不在清单里的聚合插件，去重后约 159 个插件。
+1. 拉 13 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份、hhym MyGo 58 站、gwjwin、juejijianghuaa、kalisgp 聚合），再加 49 个不在清单里的单个插件（xiajiajun516 聚合、粽子聚合、cnctem 8 个、LmLanmei64 39 个），去重后约 336 个插件。
 2. 下载插件 `.js`，在 Node `vm` 沙箱里加载（超时 30 秒），不执行宿主任何敏感代码。
 3. 用 `test-songs.json` 里的 3 首固定测试歌调 `search`，检查返回里有没有歌名+歌手匹配项。
 4. 对匹配项调 `getMediaSource` 拿播放链接，再对链接做 HEAD/Range 请求验证能打开、记延迟。
