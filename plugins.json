@@ -1,5 +1,11 @@
 {
   "desc": "MusicFree 订阅：经自动测试挑出的插件（能搜、能播）。只收社区公开插件，不提供插件、不托管音频；插件随时可能失效，以仓库里最新的 results.json 为准。",
-  "generatedAt": "2026-12-09T03:14:09.499Z",
-  "plugins": []
+  "generatedAt": "2026-12-09T03:30:15.605Z",
+  "plugins": [
+    {
+      "name": "bilibili（官方）",
+      "url": "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/v0.1/dist/bilibili/index.js",
+      "version": "0.2.3"
+    }
+  ]
 }
