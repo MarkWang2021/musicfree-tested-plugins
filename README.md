@@ -4,22 +4,27 @@
 
 ## 订阅文件
 
-- `plugins.json`：本次测试通过的插件清单（MusicFree 里「设置 → 插件设置 → 订阅」粘贴本仓库的 `plugins.json` 地址即可订阅）。
-- `results.json`：每一次测试的完整记录——每个插件的加载、搜索、取链是否成功，各步耗时，失败原因原样记录，不放宽判定。
+- `plugins.json`：本次测试通过的插件清单（MusicFree 里「设置 → 插件设置 → 订阅」粘贴订阅地址即可订阅）。
+  - 主订阅（HKCloud）：`https://cloud.taila09cc6.ts.net/musicfree/plugins.json`
+  - 备用镜像（jsDelivr，走本仓库）：`https://cdn.jsdelivr.net/gh/MarkWang2021/musicfree-tested-plugins@main/plugins.json`
+- `results.json` / `results-all.json`：每一次测试的完整记录——每个插件的加载、搜索、取链是否成功，各步耗时，失败原因原样记录，不放宽判定。
 
 ## 测什么
 
-`test-plugins.mjs` 每天自动跑一次：
+`test-plugins.mjs` 每天 03:00（北京时间）在 officeshare 上自动跑一次：
 
-1. 拉三份社区订阅清单（官方示例、qwerwhr、hebijunge），取其中的插件地址。
+1. 拉 9 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份），再加 1 个不在清单里的聚合插件，去重后约 159 个插件。
 2. 下载插件 `.js`，在 Node `vm` 沙箱里加载（超时 30 秒），不执行宿主任何敏感代码。
 3. 用 `test-songs.json` 里的 3 首固定测试歌调 `search`，检查返回里有没有歌名+歌手匹配项。
 4. 对匹配项调 `getMediaSource` 拿播放链接，再对链接做 HEAD/Range 请求验证能打开、记延迟。
 5. 搜到的曲目时长明显短于原时长（如小于 60 秒）时，标记为试听嫌疑。
+6. 按厂商分组，每厂商只留搜索最快的 1–2 个优胜者，写入 `plugins.json`。
 
 过关标准：加载成功、至少 1 首歌搜到匹配项、至少 1 条播放链接能打开验证。连续失败的插件会被剔出订阅。
 
-原型阶段只测 5 个插件：官方 bilibili、官方 Youtube、qwerwhr 的「网易云」、qwerwhr 的「QQ音乐（非VIP）」、xiajiajun516 聚合插件。
+清单与插件地址以原始公开地址为准；`MF_ENV=officeshare` 时，拉取与下载改走国内出口可达的镜像（gitcode、GitHub Pages、akaere、gh-proxy），但写入 `plugins.json` 的仍是原始地址。
+
+订阅清单每周检查一次有没有新的社区源，有候选只记录、不自动接入。
 
 ## 手动跑一次
 
@@ -28,7 +33,7 @@ npm install
 node test-plugins.mjs
 ```
 
-也可以在 GitHub Actions 页面对 `test.yml` 点 Run workflow 手动触发。
+也可以在 GitHub Actions 页面对 `test.yml` 点 Run workflow 手动触发（定时触发已停，只跑 officeshare 的每天定时）。
 
 ## 声明
 
