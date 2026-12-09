@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /**
-* MusicFree 社区插件测试器（原型）。
+* MusicFree 社区插件测试器（全量）。
 *
-* 做法：拉三份社区订阅清单，从中取 5 个插件逐个测——
+* 做法：拉 9 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份），
+* 再加 1 个不在清单里的聚合插件，去重后逐个测——
 * 下载.js 文件，用 Node vm 沙箱加载（不执行宿主任何敏感代码），
 * 调 search 搜 3 首固定测试歌，调 getMediaSource 拿播放链接，
 * 再对播放链接做 HEAD/Range 请求验证能打开、记延迟。
+* 按厂商分组，每厂商只留搜索最快的 1-2 个优胜者，写入 plugins.json。
+*
+* 清单与插件地址以原始公开地址为准；MF_ENV=officeshare 时，
+* 拉取与下载改走国内出口可达的镜像（gitcode、GitHub Pages、akaere、gh-proxy），
+* 但写入 plugins.json 的仍是原始地址。
 *
 * 只测社区里公开的插件，不提供插件、不托管音频。
-* 判定不放宽：失败就是失败，原因原样记进 results.json。
+* 判定不放宽：失败就是失败，原因原样记进 results-all.json / results.json。
 */
 
 import fs from "node:fs";
@@ -36,24 +42,83 @@ const UA = "musicfree-tested-plugins/0.1.0 (test harness; +https://github.com/Ma
 // ---------------------------------------------------------------------------
 
 const SUBSCRIPTIONS = {
+// 以下均为原始公开地址。MF_ENV=officeshare 时拉取改走镜像（见 fetchUrl）。
 official: "https://raw.githubusercontent.com/maotoumao/MusicFreePlugins/master/plugins.json",
 qwerwhr: "https://cdn.jsdelivr.net/gh/qwerwhr/musicfree-plugins@main/plugins.json",
-hebijunge:
-"https://cdn.akaere.online/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/main.json",
+hebijunge_main: "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/main.json",
+hebijunge_dj: "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/dj.json",
+hebijunge_radio: "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/radio.json",
+hebijunge_music: "https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/music.json",
+martin_z: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/manifest.json",
+martin_yuanli: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/yuanli/manifest.json",
+martin_xiaochen: "https://raw.githubusercontent.com/martin65536/z-music-plugins/main/xiaochen/manifest.json",
 };
 
-// 原型只测 5 个插件。find 表示按名字在某份订阅清单里找，url 表示直接给地址。
-const PROTOTYPE = [
-{ name: "bilibili（官方）", source: "official", find: { subscription: "official", name: "bilibili"}},
-{ name: "Youtube（官方）", source: "official", find: { subscription: "official", name: "Youtube"}},
-{ name: "网易云", source: "qwerwhr", find: { subscription: "qwerwhr", name: "网易云"}},
-{ name: "QQ音乐（非VIP）", source: "qwerwhr", find: { subscription: "qwerwhr", name: "QQ音乐（非VIP）"}},
+// 不在任何订阅清单里的单个插件。
+const DIRECT = [
 {
 name: "聚合插件（xiajiajun516）",
 source: "direct",
 url: "https://raw.githubusercontent.com/xiajiajun516/MusicFreePlugins/master/musicfree-aggregate-plugin.js",
 },
 ];
+
+const CONCURRENCY = 4;
+
+// 去重键：去掉代理前缀、jsDelivr 还原成 raw 地址、去掉末尾斜杠。
+function canonicalUrl(u) {
+let s = String(u ?? "").trim();
+for (const p of ["https://gh-proxy.com/", "https://cdn.akaere.online/", "https://ghproxy.net/", "https://gh-proxy.net/"]) {
+if (s.startsWith(p)) s = s.slice(p.length);
+}
+const m = s.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^@\/]+)\/([^@\/]+)@([^\/]+)\/(.+)$/);
+if (m) s = `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}`;
+return s.replace(/\/$/, "");
+}
+
+// officeshare 国内出口：raw.githubusercontent.com 与 cdn.jsdelivr.net 均不通。
+// MF_ENV=officeshare 时，拉取与下载按以下映射走镜像；其余环境用原始地址。
+// 官方清单走 gitcode，qwerwhr 清单走 GitHub Pages，hebijunge 清单走 akaere，
+// 其余 raw/jsdelivr 地址走 gh-proxy.com 前缀。
+const OFFICESHARE = process.env.MF_ENV === "officeshare";
+const OFFICIAL_LIST = "https://raw.githubusercontent.com/maotoumao/MusicFreePlugins/master/plugins.json";
+const QWERWHR_LIST = "https://raw.githubusercontent.com/qwerwhr/musicfree-plugins/main/plugins.json";
+function fetchUrl(u) {
+if (!OFFICESHARE) return String(u ?? "").trim();
+const c = canonicalUrl(u);
+if (c === OFFICIAL_LIST) return "https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json";
+if (c === QWERWHR_LIST) return "https://qwerwhr.github.io/musicfree-plugins/plugins.json";
+if (c.startsWith("https://raw.githubusercontent.com/hebijunge/")) return "https://cdn.akaere.online/" + c;
+if (c.startsWith("https://raw.githubusercontent.com/") || c.startsWith("https://cdn.jsdelivr.net/")) return "https://gh-proxy.com/" + c;
+return c;
+}
+
+function median(arr) {
+const a = [...arr].sort((x, y) => x - y);
+const mid = Math.floor(a.length / 2);
+return a.length % 2 ? a[mid] : Math.round((a[mid - 1] + a[mid]) / 2);
+}
+
+// 按插件名分厂商。顺序有讲究：名字里带多个厂商词时先判定的优先
+//（如“云音乐（酷我非VIP）”是酷我不是网易云；“元力MG”是咪咕）。
+function vendorOf(name) {
+const n = String(name ?? "");
+if (/咪咕|元力MG/i.test(n)) return "咪咕";
+if (/酷我|KW/i.test(n)) return "酷我";
+if (/酷狗|KG/i.test(n)) return "酷狗";
+if (/网易|WY|云云/i.test(n)) return "网易云";
+if (/QQ|Q音|腾讯/i.test(n)) return "QQ音乐";
+if (/喜马拉雅/i.test(n)) return "喜马拉雅";
+if (/汽水|qishui/i.test(n)) return "汽水";
+if (/bilibili|哔哩|B站/i.test(n)) return "B站";
+if (/youtube/i.test(n)) return "Youtube";
+if (/navidrome|webdav/i.test(n)) return "自建";
+if (/audiomack|suno|udio/i.test(n)) return "海外";
+if (/歌词/i.test(n)) return "歌词";
+return "其他";
+}
+
+
 
 const LOAD_TIMEOUT_MS = 30_000;
 const SEARCH_TIMEOUT_MS = 30_000;
@@ -67,7 +132,13 @@ const QUALITIES = ["standard", "low", "high", "super"];
 
 const nowIso = () => new Date().toISOString();
 
+// 插件自己的异步请求可能在竞速输掉后才 reject，不接住就会抛到进程外炸掉整轮。
+process.on("unhandledRejection", (err) => {
+console.error(`未捕获的异步 rejection（已忽略，继续跑）：${err?.message ?? err}`);
+});
+
 function withTimeout(promise, ms, label) {
+promise.catch(() => {});
 let timer;
 const timeout = new Promise((_, reject) => {
 timer = setTimeout(() => reject(new Error(`${label} 超时 ${ms}ms`)), ms);
@@ -179,8 +250,8 @@ fetch(url, { method: "GET", headers: {...headers, Range: "bytes=0-2047"}, redire
 URL_CHECK_TIMEOUT_MS,
 "Range GET 播放链接",
 );
-// 读一小段就断开，避免下载整首歌。
-await res.arrayBuffer().catch(() => undefined);
+// 只看状态码与响应头，不读响应体：直播流会无限续，读完永远等不到。
+try { await res.body?.cancel(); } catch { /* ignore */ }
 return {
 ok: res.ok || res.status === 206,
 method: "GET-range",
@@ -360,54 +431,125 @@ return result;
 async function main() {
 const songs = JSON.parse(fs.readFileSync(new URL("./test-songs.json", import.meta.url), "utf8"));
 
-// 拉三份订阅清单（只记数量与成败，不信任清单里的任何描述）。
+// 1) 拉全部订阅清单
 const subscriptions = {};
 for (const [key, url] of Object.entries(SUBSCRIPTIONS)) {
 try {
-const data = await fetchJson(url);
+const data = await fetchJson(fetchUrl(url));
 const plugins = Array.isArray(data)? data: Array.isArray(data?.plugins)? data.plugins: [];
-subscriptions[key] = { ok: true, url, count: plugins.length, plugins};
+subscriptions[key] = { ok: true, url, fetchedUrl: fetchUrl(url), count: plugins.length, plugins };
 } catch (err) {
-subscriptions[key] = { ok: false, url, count: 0, plugins: [], error: String(err?.message?? err)};
+subscriptions[key] = { ok: false, url, fetchedUrl: fetchUrl(url), count: 0, plugins: [], error: String(err?.message?? err) };
 }
 }
 for (const [key, sub] of Object.entries(subscriptions)) {
 console.log(`订阅 ${key}: ${sub.ok? `ok, ${sub.count} 个插件`: `失败：${sub.error}`}`);
 }
 
-const results = [];
-for (const entry of PROTOTYPE) {
-console.log(`\n== 测 ${entry.name} ==`);
+// 2) 去重（按规范化后的插件文件 URL）
+const seen = new Map();
+let rawTotal = 0;
+for (const [key, sub] of Object.entries(subscriptions)) {
+if (!sub.ok) continue;
+for (const p of sub.plugins) {
+rawTotal++;
+const canon = canonicalUrl(p.url);
+if (!canon) continue;
+if (!seen.has(canon)) {
+seen.set(canon, { name: p.name, source: key, sources: [key], url: fetchUrl(p.url), canonical: canon, version: p.version ?? null });
+} else {
+const e = seen.get(canon);
+if (!e.sources.includes(key)) e.sources.push(key);
+}
+}
+}
+for (const d of DIRECT) {
+rawTotal++;
+const canon = canonicalUrl(d.url);
+if (!seen.has(canon)) {
+seen.set(canon, { name: d.name, source: d.source, sources: [d.source], url: fetchUrl(d.url), canonical: canon, version: null });
+} else {
+const e = seen.get(canon);
+if (!e.sources.includes(d.source)) e.sources.push(d.source);
+}
+}
+const entries = [...seen.values()];
+console.log(`去重：原始 ${rawTotal} 条，去重后 ${entries.length} 个插件`);
+
+// 3) 并发测试（断点续跑：每测完一个就追加写 results-all.partial.jsonl，重启时跳过已测的）
+const PARTIAL = "results-all.partial.jsonl";
+const resumed = new Map();
+try {
+const lines = fs.readFileSync(PARTIAL, "utf8").split("\n").filter(Boolean);
+for (const line of lines) { const r = JSON.parse(line); if (r?.canonical) resumed.set(r.canonical, r); }
+} catch { /* 没有就从头跑 */ }
+if (resumed.size) console.log(`断点续跑：已跳过 ${resumed.size} 个已测插件`);
+const results = new Array(entries.length);
+let idx = 0, done = 0;
+async function worker() {
+while (idx < entries.length) {
+const i = idx++;
+const entry = entries[i];
+const prev = resumed.get(entry.canonical);
+if (prev) {
+results[i] = prev;
+done++;
+if (done % 10 === 0) console.log(`进度 ${done}/${entries.length}`);
+continue;
+}
+console.log(`[${i + 1}/${entries.length}] 测 ${entry.name}（${entry.sources.join(",")}）`);
 const r = await testOne(entry, subscriptions, songs);
-console.log(
-` 加载:${r.loadOk? "ok": "失败"} 匹配:${r.summary?.matchedCount?? 0}/${songs.length} ` +
-`可播:${r.summary?.mediaOkCount?? 0}/${songs.length} ` +
-`试听嫌疑:${r.trialSuspect? "是": "否"} 通过:${r.passed? "是": "否"}` +
-(r.failReason? ` 原因:${r.failReason}`: ""),
-);
-results.push(r);
+fs.appendFileSync(PARTIAL, JSON.stringify(r) + "\n", "utf8");
+r.sources = entry.sources;
+r.canonical = entry.canonical;
+r.vendor = vendorOf(entry.name);
+const sms = r.search.filter((s) => s.matched && typeof s.searchMs === "number").map((s) => s.searchMs);
+r.searchMedianMs = sms.length ? median(sms) : null;
+const okMedia = r.media.filter((m) => m.ok && typeof m.ms === "number");
+r.mediaMs = okMedia.length ? okMedia[0].ms : null;
+results[i] = r;
+done++;
+if (done % 10 === 0) console.log(`进度 ${done}/${entries.length}`);
+}
+}
+await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+
+// 4) 按厂商分组排名，每厂商留最多 2 个优胜者
+const ranking = {};
+for (const r of results) {
+(ranking[r.vendor] ??= []).push(r);
+}
+const winners = [];
+for (const [vendor, list] of Object.entries(ranking)) {
+const passed = list.filter((r) => r.passed).sort((a, b) =>
+(a.searchMedianMs ?? 1e9) - (b.searchMedianMs ?? 1e9) || (a.mediaMs ?? 1e9) - (b.mediaMs ?? 1e9));
+const top = passed.slice(0, 2);
+for (const w of top) winners.push({ name: w.name, url: w.canonical ?? w.url, version: w.version ?? undefined, vendor, searchMedianMs: w.searchMedianMs, mediaMs: w.mediaMs });
+console.log(`厂商 ${vendor}：${list.length} 个测完，${passed.length} 个通过，优胜 ${top.map((t) => t.name).join("、") || "无"}`);
 }
 
-const passed = results.filter((r) => r.passed);
+const passedCount = results.filter((r) => r.passed).length;
 const resultsJson = {
 generatedAt: nowIso(),
-environment: process.env.GITHUB_ACTIONS? "github-actions": "local",
+environment: process.env.MF_ENV || (process.env.GITHUB_ACTIONS ? "github-actions" : "local"),
 node: process.version,
 testSongs: songs,
-subscriptions: Object.fromEntries(
-Object.entries(subscriptions).map(([k, v]) => [k, { url: v.url, ok: v.ok, count: v.count, error: v.error?? null}]),
-),
+subscriptions: Object.fromEntries(Object.entries(subscriptions).map(([k, v]) => [k, { url: v.url, fetchedUrl: v.fetchedUrl ?? null, ok: v.ok, count: v.count, error: v.error ?? null }])),
+dedup: { rawTotal, uniqueCount: entries.length },
 plugins: results,
+ranking: Object.fromEntries(Object.entries(ranking).map(([v, list]) => [v, list.map((r) => ({ name: r.name, passed: r.passed, searchMedianMs: r.searchMedianMs, mediaMs: r.mediaMs, failReason: r.failReason })) ])),
+winners,
 };
 const pluginsJson = {
 desc: "MusicFree 订阅：经自动测试挑出的插件（能搜、能播）。只收社区公开插件，不提供插件、不托管音频；插件随时可能失效，以仓库里最新的 results.json 为准。",
 generatedAt: nowIso(),
-plugins: passed.map((r) => ({ name: r.name, url: r.url, version: r.version?? undefined})),
+plugins: winners.map((w) => ({ name: w.name, url: w.url, version: w.version })),
 };
-
+fs.writeFileSync("results-all.json", JSON.stringify(resultsJson, null, 2) + "\n", "utf8");
 fs.writeFileSync("results.json", JSON.stringify(resultsJson, null, 2) + "\n", "utf8");
 fs.writeFileSync("plugins.json", JSON.stringify(pluginsJson, null, 2) + "\n", "utf8");
-console.log(`\n完成：${passed.length}/${results.length} 个通过，写入 results.json 与 plugins.json`);
+console.log(`
+完成：${passedCount}/${results.length} 个通过，优胜 ${winners.length} 个，写入 results-all.json、results.json 与 plugins.json`);
 }
 
 main().catch((err) => {
