@@ -24,6 +24,8 @@
 
 清单与插件地址以原始公开地址为准；`MF_ENV=officeshare` 时，拉取与下载改走国内出口可达的镜像（gitcode、GitHub Pages、akaere、gh-proxy），但写入 `plugins.json` 的仍是原始地址。
 
+发布用的 `plugins.json` 里，GitHub raw 地址统一走 `gh.linkseek.net.cn` 前缀（国内出口实测：ghproxy.net 全 502、直连不通、linkseek 全 200），已带其他代理前缀的先还原再统一加，非 GitHub 源（jsDelivr、gitee、第三方解析服务器等）不动。
+
 订阅清单每周检查一次有没有新的社区源，有候选只记录、不自动接入。
 
 ## 手动跑一次
