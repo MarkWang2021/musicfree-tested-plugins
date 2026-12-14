@@ -4,7 +4,7 @@
 *
 * 做法：拉 13 份社区订阅清单（官方示例、qwerwhr、hebijunge 四份、martin 三份、
 * hhym MyGo 58 站、gwjwin、juejijianghuaa、kalisgp 聚合），
-* 再加 49 个不在清单里的单个插件（xiajiajun516 聚合、粽子聚合、cnctem 8 个、
+* 再加 51 个不在清单里的单个插件（xiajiajun516 聚合、粽子聚合、cnctem 8 个、24bit、GD音乐台、
 * LmLanmei64 39 个），去重后逐个测——
 * 下载.js 文件，用 Node vm 沙箱加载（不执行宿主任何敏感代码），
 * 调 search 搜 3 首固定测试歌，调 getMediaSource 拿播放链接，
@@ -308,6 +308,16 @@ url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/
 name: "LmLanmei64-闻音酷我",
 source: "direct",
 url: "https://raw.githubusercontent.com/LmLanmei64/MusicFreePlugins/master/dist/%E9%97%BB%E9%9F%B3%E9%85%B7%E6%88%91.js",
+},
+{
+name: "24bit无损",
+source: "direct",
+url: "https://raw.githubusercontent.com/tankaiha/musicfree-plugin-24bit/main/src/24bit.js",
+},
+{
+name: "GD音乐台",
+source: "direct",
+url: "https://raw.githubusercontent.com/wlp20190201301-sudo/musicfree-gdmusic/main/gdmusic.js",
 },
 ];
 
